@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numpang Ngopi CRB — Cirebon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #1a0a00;
+      --dark-roast: #2d1600;
+      --medium-roast: #6b3a1f;
+      --caramel: #c8832a;
+      --gold: #e8a83e;
+      --cream: #f5ead6;
+      --milk: #fdf6ec;
+      --foam: #fff8f0;
+      --accent: #e85d2f;
+      --green: #2d6a4f;
+      --green-light: #52b788;
+      --red: #c1121f;
+      --surface: rgba(255,248,240,0.06);
+      --border: rgba(200,131,42,0.2);
+      --radius: 16px;
+      --shadow: 0 8px 40px rgba(26,10,0,0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--espresso);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── BACKGROUND TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(200,131,42,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(232,93,47,0.06) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: 260px;
+      background: linear-gradient(180deg, var(--dark-roast) 0%, #1a0a00 100%);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      box-shadow: 4px 0 30px rgba(0,0,0,0.5);
+    }
+
+    .logo-wrap {
+      padding: 32px 24px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-icon {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 8px;
+      animation: steam 3s ease-in-out infinite;
+    }
+
+    @keyframes steam {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--medium-roast);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .nav {
+      flex: 1;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s;
+      color: rgba(245,234,214,0.5);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-item:hover {
+      color: var(--cream);
+      background: rgba(200,131,42,0.12);
+      border-color: var(--border);
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+      background: rgba(200,131,42,0.18);
+      border-color: rgba(200,131,42,0.35);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 3px;
+      background: var(--gold);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-icon { font-size: 18px; }
+    .nav-badge {
+      margin-left: auto;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .nav-section {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--medium-roast);
+      padding: 16px 16px 4px;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--medium-roast);
+    }
+
+    /* ─── MAIN ─── */
+    .main {
+      margin-left: 260px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      padding: 20px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(26,10,0,0.8);
+    }
+
+    .topbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .topbar-title span { color: var(--gold); }
+
+    .topbar-actions { display: flex; gap: 12px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--caramel), var(--gold));
+      color: var(--espresso);
+      box-shadow: 0 4px 15px rgba(200,131,42,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(200,131,42,0.5);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(200,131,42,0.12);
+      border-color: var(--caramel);
+    }
+
+    .btn-danger {
+      background: rgba(193,18,31,0.2);
+      color: #ff6b6b;
+      border: 1px solid rgba(193,18,31,0.4);
+    }
+
+    .btn-success {
+      background: rgba(45,106,79,0.25);
+      color: var(--green-light);
+      border: 1px solid rgba(82,183,136,0.3);
+    }
+
+    /* ─── CONTENT ─── */
+    .content {
+      padding: 32px 36px;
+    }
+
+    .page { display: none; animation: fadeUp 0.4s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DASHBOARD CARDS ─── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--dark-roast), rgba(45,22,0,0.8));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: -30%; right: -10%;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      opacity: 0.12;
+    }
+
+    .stat-card.gold::after { background: var(--gold); }
+    .stat-card.accent::after { background: var(--accent); }
+    .stat-card.green::after { background: var(--green-light); }
+    .stat-card.blue::after { background: #4fc3f7; }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(245,234,214,0.4);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: 'DM Mono', monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.green { color: var(--green-light); }
+    .stat-value.blue { color: #4fc3f7; }
+
+    .stat-sub {
+      font-size: 12px;
+      color: rgba(245,234,214,0.35);
+      margin-top: 8px;
+    }
+
+    .stat-icon {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-size: 26px;
+      opacity: 0.4;
+    }
+
+    /* ─── TABLES ─── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .section-title small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: var(--medium-roast);
+      font-weight: 400;
+      margin-left: 10px;
+    }
+
+    .card {
+      background: var(--dark-roast);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: rgba(200,131,42,0.1);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 14px 20px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 600;
+    }
+
+    td {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: var(--cream);
+      border-bottom: 1px solid rgba(200,131,42,0.08);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tbody tr {
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    tbody tr:hover { background: rgba(200,131,42,0.06); }
+
+    /* ─── BADGES ─── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-unpaid {
+      background: rgba(232,93,47,0.18);
+      color: #ff8c69;
+      border: 1px solid rgba(232,93,47,0.3);
+    }
+
+    .badge-paid {
+      background: rgba(82,183,136,0.18);
+      color: var(--green-light);
+      border: 1px solid rgba(82,183,136,0.3);
+    }
+
+    .badge-category {
+      background: rgba(200,131,42,0.18);
+      color: var(--gold);
+      border: 1px solid rgba(200,131,42,0.3);
+      font-size: 10px;
+    }
+
+    /* ─── MENU GRID ─── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--dark-roast);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+      border-color: rgba(200,131,42,0.4);
+    }
+
+    .menu-card-img {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      background: linear-gradient(135deg, rgba(200,131,42,0.12), rgba(232,93,47,0.08));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, var(--dark-roast));
+    }
+
+    .menu-card-body { padding: 16px; }
+
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .menu-card-desc {
+      font-size: 12px;
+      color: rgba(245,234,214,0.4);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-price {
+      font-family: 'DM Mono', monospace;
+      font-size: 15px;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .menu-actions { display: flex; gap: 6px; }
+
+    .btn-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-icon-edit {
+      background: rgba(200,131,42,0.2);
+      color: var(--gold);
+    }
+
+    .btn-icon-edit:hover { background: rgba(200,131,42,0.4); }
+
+    .btn-icon-delete {
+      background: rgba(193,18,31,0.2);
+      color: #ff6b6b;
+    }
+
+    .btn-icon-delete:hover { background: rgba(193,18,31,0.35); }
+
+    /* ─── CATEGORY TABS ─── */
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: rgba(245,234,214,0.5);
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .tab-btn:hover {
+      color: var(--cream);
+      border-color: rgba(200,131,42,0.4);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--caramel), var(--gold));
+      color: var(--espresso);
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(200,131,42,0.3);
+    }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: var(--dark-roast);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      animation: slideUp 0.3s ease;
+    }
+
+    .modal.wide { max-width: 700px; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .modal-close {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--cream);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(200,131,42,0.2);
+      border-color: var(--caramel);
+    }
+
+    .modal-body { padding: 24px 28px; }
+
+    .modal-footer {
+      padding: 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* ─── FORM ─── */
+    .form-group { margin-bottom: 20px; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: rgba(245,234,214,0.55);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: rgba(26,10,0,0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--cream);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 3px rgba(200,131,42,0.15);
+    }
+
+    .form-select option { background: var(--dark-roast); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ─── ORDER ITEMS IN TRANSAKSI ─── */
+    .order-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(26,10,0,0.4);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(200,131,42,0.1);
+    }
+
+    .order-item-row select, .order-item-row input {
+      background: rgba(26,10,0,0.6);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--cream);
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+    }
+
+    .order-item-row select { flex: 1; }
+    .order-item-row input { width: 70px; }
+
+    /* ─── RECEIPT / DETAIL ─── */
+    .receipt {
+      background: rgba(26,10,0,0.5);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 1px dashed rgba(200,131,42,0.3);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .receipt-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+
+    .receipt-item.total {
+      border-top: 1px dashed rgba(200,131,42,0.3);
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast-item {
+      background: var(--dark-roast);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cream);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.3s ease;
+      max-width: 300px;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .toast-success { border-left: 3px solid var(--green-light); }
+    .toast-error { border-left: 3px solid #ff6b6b; }
+    .toast-info { border-left: 3px solid var(--gold); }
+
+    /* ─── LOADING ─── */
+    .loader {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid rgba(200,131,42,0.3);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 40px auto;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-wrap {
+      text-align: center;
+      padding: 40px;
+      color: rgba(245,234,214,0.3);
+    }
+
+    /* ─── FILTER ROW ─── */
+    .filter-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(26,10,0,0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      color: var(--cream);
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--caramel);
+    }
+
+    /* ─── DASHBOARD CHART ─── */
+    .chart-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .chart-bar-label {
+      width: 100px;
+      color: rgba(245,234,214,0.55);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .chart-bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(200,131,42,0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--caramel), var(--gold));
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    .chart-bar-val {
+      width: 60px;
+      text-align: right;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: rgba(245,234,214,0.3);
+    }
+
+    .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-state p { font-size: 14px; }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(200,131,42,0.3); border-radius: 3px; }
+
+    /* ─── GRID 2 COL ─── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    @media (max-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .content { padding: 20px; }
+      .topbar { padding: 16px 20px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo-wrap">
+    <span class="logo-icon">☕</span>
+    <div class="logo-name">Numpang Ngopi</div>
+    <div class="logo-sub">Cirebon · POS System</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Main</div>
+    <div class="nav-item active" onclick="navigate('dashboard')">
+      <span class="nav-icon">📊</span> Dashboard
+    </div>
+    <div class="nav-section">Menu</div>
+    <div class="nav-item" onclick="navigate('menu')">
+      <span class="nav-icon">📖</span> Buku Menu
+    </div>
+    <div class="nav-item" onclick="openAddMenu()">
+      <span class="nav-icon">➕</span> Tambah Menu
+    </div>
+    <div class="nav-section">Transaksi</div>
+    <div class="nav-item" onclick="navigate('transaksi')">
+      <span class="nav-icon">🧾</span> Buat Transaksi
+    </div>
+    <div class="nav-item" id="nav-unpaid" onclick="navigate('unpaid')">
+      <span class="nav-icon">⏳</span> Belum Dibayar
+      <span class="nav-badge" id="badge-unpaid">0</span>
+    </div>
+    <div class="nav-item" onclick="navigate('paid')">
+      <span class="nav-icon">✅</span> Sudah Dibayar
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Firebase Connected</div>
+    <div style="color:var(--green-light);font-size:12px">🟢 numpang-ngopi-crbn</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-title" id="page-title">☕ <span>Dashboard</span></div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" onclick="refreshData()">🔄 Refresh</button>
+      <button class="btn btn-primary" onclick="openNewOrder()">+ Transaksi Baru</button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ─── DASHBOARD ─── -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card gold">
+          <span class="stat-icon">💰</span>
+          <div class="stat-label">Total Pendapatan</div>
+          <div class="stat-value" id="stat-revenue">Rp 0</div>
+          <div class="stat-sub">Semua transaksi selesai</div>
+        </div>
+        <div class="stat-card accent">
+          <span class="stat-icon">⏳</span>
+          <div class="stat-label">Belum Dibayar</div>
+          <div class="stat-value accent" id="stat-unpaid">0</div>
+          <div class="stat-sub">Transaksi pending</div>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-icon">✅</span>
+          <div class="stat-label">Sudah Dibayar</div>
+          <div class="stat-value green" id="stat-paid">0</div>
+          <div class="stat-sub">Transaksi lunas</div>
+        </div>
+        <div class="stat-card blue">
+          <span class="stat-icon">📖</span>
+          <div class="stat-label">Item Menu</div>
+          <div class="stat-value blue" id="stat-menu">0</div>
+          <div class="stat-sub">Total item tersedia</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="padding:24px;">
+          <div class="section-header" style="margin-bottom:16px">
+            <div class="section-title" style="font-size:16px">Transaksi Terbaru</div>
+          </div>
+          <div id="recent-orders"></div>
+        </div>
+        <div class="card" style="padding:24px;">
+          <div class="section-header" style="margin-bottom:16px">
+            <div class="section-title" style="font-size:16px">Menu Terlaris</div>
+          </div>
+          <div id="top-menu" class="chart-bar-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── BUKU MENU ─── -->
+    <div class="page" id="page-menu">
+      <div class="section-header">
+        <div class="section-title">Buku Menu <small id="menu-count">0 item</small></div>
+        <button class="btn btn-primary" onclick="openAddMenu()">+ Tambah Menu</button>
+      </div>
+      <div class="category-tabs" id="cat-tabs">
+        <button class="tab-btn active" onclick="filterMenu('semua', this)">Semua</button>
+      </div>
+      <div class="menu-grid" id="menu-grid">
+        <div class="loading-wrap"><div class="loader"></div><p>Memuat menu...</p></div>
+      </div>
+    </div>
+
+    <!-- ─── TAMBAH/EDIT MENU (inline) ─── -->
+    <!-- handled via modal -->
+
+    <!-- ─── TRANSAKSI ─── -->
+    <div class="page" id="page-transaksi">
+      <div class="section-header">
+        <div class="section-title">Buat Transaksi Baru</div>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="padding:24px;">
+          <div style="margin-bottom:20px;">
+            <div class="form-group">
+              <label class="form-label">Nama Pelanggan</label>
+              <input class="form-input" id="order-customer" placeholder="Nama pelanggan..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor Meja</label>
+              <input class="form-input" id="order-table" placeholder="Meja 1, 2, dll..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Catatan</label>
+              <textarea class="form-textarea" id="order-notes" rows="2" placeholder="Catatan khusus..."></textarea>
+            </div>
+          </div>
+
+          <div class="section-header" style="margin-bottom:12px">
+            <div style="font-size:14px;font-weight:600;color:var(--cream)">Item Pesanan</div>
+            <button class="btn btn-ghost" style="padding:6px 14px;font-size:12px" onclick="addOrderItem()">+ Item</button>
+          </div>
+          <div id="order-items-list"></div>
+        </div>
+
+        <div class="card" style="padding:24px;">
+          <div class="receipt">
+            <div class="receipt-header">
+              <div class="receipt-title">☕ Numpang Ngopi CRB</div>
+              <div style="font-size:12px;color:rgba(245,234,214,0.4)">Cirebon</div>
+            </div>
+            <div id="receipt-preview"></div>
+            <div class="receipt-item total" id="receipt-total">
+              <span>TOTAL</span><span>Rp 0</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;">
+            <button class="btn btn-ghost" style="flex:1" onclick="clearOrder()">🗑️ Bersihkan</button>
+            <button class="btn btn-primary" style="flex:2" onclick="submitOrder()">✅ Simpan Pesanan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── BELUM DIBAYAR ─── -->
+    <div class="page" id="page-unpaid">
+      <div class="section-header">
+        <div class="section-title">Belum Dibayar <small id="unpaid-count"></small></div>
+      </div>
+      <div class="filter-row">
+        <input class="search-input" id="search-unpaid" oninput="renderOrders('unpaid')" placeholder="🔍 Cari nama pelanggan atau meja..." />
+      </div>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pelanggan</th>
+              <th>Meja</th>
+              <th>Item</th>
+              <th>Total</th>
+              <th>Waktu</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-unpaid">
+            <tr><td colspan="7"><div class="loading-wrap"><div class="loader"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── SUDAH DIBAYAR ─── -->
+    <div class="page" id="page-paid">
+      <div class="section-header">
+        <div class="section-title">Sudah Dibayar <small id="paid-count"></small></div>
+      </div>
+      <div class="filter-row">
+        <input class="search-input" id="search-paid" oninput="renderOrders('paid')" placeholder="🔍 Cari nama pelanggan atau meja..." />
+      </div>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pelanggan</th>
+              <th>Meja</th>
+              <th>Item</th>
+              <th>Total</th>
+              <th>Waktu</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-paid">
+            <tr><td colspan="7"><div class="loading-wrap"><div class="loader"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ─── MODAL: TAMBAH / EDIT MENU ─── -->
+<div class="modal-overlay" id="modal-menu">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-menu-title">Tambah Menu Baru</div>
+      <button class="modal-close" onclick="closeModal('modal-menu')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nama Menu</label>
+          <input class="form-input" id="menu-name" placeholder="Nama menu..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Harga (Rp)</label>
+          <input class="form-input" id="menu-price" type="number" placeholder="15000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Kategori</label>
+          <select class="form-select" id="menu-category">
+            <option value="Kopi">☕ Kopi</option>
+            <option value="Non-Kopi">🥤 Non-Kopi</option>
+            <option value="Makanan">🍽️ Makanan</option>
+            <option value="Snack">🍿 Snack</option>
+            <option value="Lainnya">📦 Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Emoji / Icon</label>
+          <input class="form-input" id="menu-emoji" placeholder="☕" maxlength="4" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deskripsi</label>
+        <textarea class="form-textarea" id="menu-desc" rows="2" placeholder="Deskripsi singkat menu..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-menu')">Batal</button>
+      <button class="btn btn-primary" onclick="saveMenu()">💾 Simpan Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MODAL: DETAIL ORDER ─── -->
+<div class="modal-overlay" id="modal-order-detail">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div class="modal-title">Detail Transaksi</div>
+      <button class="modal-close" onclick="closeModal('modal-order-detail')">✕</button>
+    </div>
+    <div class="modal-body" id="order-detail-body"></div>
+    <div class="modal-footer" id="order-detail-footer"></div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div id="toast"></div>
+
+<!-- ─── FIREBASE & SCRIPTS ─── -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBHQVYVE9q4he_Lzmv7xvr3DQHA0PTNsIc",
+  authDomain: "numpang-ngopi-crbn.firebaseapp.com",
+  projectId: "numpang-ngopi-crbn",
+  storageBucket: "numpang-ngopi-crbn.firebasestorage.app",
+  messagingSenderId: "283292584863",
+  appId: "1:283292584863:web:4b68acd0f1f02625108baa",
+  measurementId: "G-7B6LKL6806"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ─── STATE ───
+window.menus = [];
+window.orders = [];
+window.editingMenuId = null;
+window.orderItems = [];
+
+// ─── EMOJI MAP ───
+const catEmoji = {
+  'Kopi': '☕', 'Non-Kopi': '🥤', 'Makanan': '🍽️', 'Snack': '🍿', 'Lainnya': '📦'
+};
+
+// ─── NAVIGATE ───
+window.navigate = function(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+
+  const titles = {
+    dashboard: '☕ <span>Dashboard</span>',
+    menu: '📖 <span>Buku Menu</span>',
+    transaksi: '🧾 <span>Transaksi Baru</span>',
+    unpaid: '⏳ <span>Belum Dibayar</span>',
+    paid: '✅ <span>Sudah Dibayar</span>'
+  };
+  document.getElementById('page-title').innerHTML = titles[page] || page;
+
+  const navMap = {
+    dashboard: 0, menu: 1, transaksi: 3, unpaid: 4, paid: 5
+  };
+  const navItems = document.querySelectorAll('.nav-item');
+  if (navMap[page] !== undefined) navItems[navMap[page]].classList.add('active');
+
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'menu') renderMenu();
+  if (page === 'transaksi') initOrderForm();
+  if (page === 'unpaid') renderOrders('unpaid');
+  if (page === 'paid') renderOrders('paid');
+};
+
+// ─── TOAST ───
+window.showToast = function(msg, type = 'info') {
+  const wrap = document.getElementById('toast');
+  const t = document.createElement('div');
+  t.className = `toast-item toast-${type}`;
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  t.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  wrap.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+};
+
+// ─── MODAL ───
+window.closeModal = function(id) {
+  document.getElementById(id).classList.remove('open');
+};
+window.openModal = function(id) {
+  document.getElementById(id).classList.add('open');
+};
+
+// ─── LOAD DATA ───
+async function loadAll() {
+  try {
+    const [menuSnap, orderSnap] = await Promise.all([
+      getDocs(query(collection(db, 'menus'), orderBy('createdAt', 'asc'))),
+      getDocs(query(collection(db, 'orders'), orderBy('createdAt', 'desc')))
+    ]);
+    window.menus = menuSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    window.orders = orderSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    updateBadges();
+    renderDashboard();
+  } catch(e) {
+    showToast('Gagal memuat data: ' + e.message, 'error');
+  }
+}
+
+window.refreshData = function() {
+  showToast('Memuat ulang data...', 'info');
+  loadAll();
+};
+
+// ─── BADGES ───
+function updateBadges() {
+  const unpaid = window.orders.filter(o => o.status === 'unpaid').length;
+  document.getElementById('badge-unpaid').textContent = unpaid;
+  document.getElementById('stat-unpaid').textContent = unpaid;
+  const paid = window.orders.filter(o => o.status === 'paid').length;
+  document.getElementById('stat-paid').textContent = paid;
+  document.getElementById('stat-menu').textContent = window.menus.length;
+  const revenue = window.orders.filter(o => o.status === 'paid').reduce((a, b) => a + (b.total || 0), 0);
+  document.getElementById('stat-revenue').textContent = 'Rp ' + revenue.toLocaleString('id-ID');
+}
+
+// ─── DASHBOARD ───
+function renderDashboard() {
+  updateBadges();
+
+  // Recent orders
+  const recent = window.orders.slice(0, 5);
+  const rEl = document.getElementById('recent-orders');
+  if (!recent.length) {
+    rEl.innerHTML = '<div class="empty-state"><div class="icon">🧾</div><p>Belum ada transaksi</p></div>';
+    return;
+  }
+  rEl.innerHTML = recent.map(o => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(200,131,42,0.08);cursor:pointer" onclick="openOrderDetail('${o.id}')">
+      <div>
+        <div style="font-size:13px;font-weight:600">${o.customer || 'Tamu'}</div>
+        <div style="font-size:11px;color:rgba(245,234,214,0.4)">Meja ${o.table || '-'} · ${formatTime(o.createdAt)}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)">Rp ${(o.total||0).toLocaleString('id-ID')}</div>
+        <span class="badge ${o.status === 'paid' ? 'badge-paid' : 'badge-unpaid'}" style="font-size:10px">${o.status === 'paid' ? '✅ Lunas' : '⏳ Pending'}</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Top menu
+  const tEl = document.getElementById('top-menu');
+  const counts = {};
+  window.orders.forEach(o => {
+    (o.items || []).forEach(item => {
+      counts[item.name] = (counts[item.name] || 0) + (item.qty || 1);
+    });
+  });
+  const sorted = Object.entries(counts).sort((a,b) => b[1]-a[1]).slice(0, 6);
+  const max = sorted[0]?.[1] || 1;
+  if (!sorted.length) {
+    tEl.innerHTML = '<div class="empty-state"><div class="icon">📊</div><p>Belum ada data</p></div>';
+    return;
+  }
+  tEl.innerHTML = sorted.map(([name, val]) => `
+    <div class="chart-bar-item">
+      <div class="chart-bar-label">${name}</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-fill" style="width:${(val/max*100).toFixed(0)}%"></div>
+      </div>
+      <div class="chart-bar-val">${val}x</div>
+    </div>
+  `).join('');
+}
+
+// ─── MENU ───
+window.filterMenu = function(cat, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  window._activeMenuCat = cat;
+  renderMenuGrid();
+};
+
+window.renderMenu = function() {
+  // Build category tabs
+  const cats = ['semua', ...new Set(window.menus.map(m => m.category).filter(Boolean))];
+  const tabsEl = document.getElementById('cat-tabs');
+  tabsEl.innerHTML = cats.map((c, i) =>
+    `<button class="tab-btn ${i===0?'active':''}" onclick="filterMenu('${c}', this)">${c === 'semua' ? 'Semua' : (catEmoji[c]||'') + ' ' + c}</button>`
+  ).join('');
+  window._activeMenuCat = 'semua';
+  renderMenuGrid();
+};
+
+function renderMenuGrid() {
+  const cat = window._activeMenuCat || 'semua';
+  const filtered = cat === 'semua' ? window.menus : window.menus.filter(m => m.category === cat);
+  document.getElementById('menu-count').textContent = filtered.length + ' item';
+  const el = document.getElementById('menu-grid');
+  if (!filtered.length) {
+    el.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="icon">🍽️</div><p>Belum ada menu</p></div>';
+    return;
+  }
+  el.innerHTML = filtered.map(m => `
+    <div class="menu-card">
+      <div class="menu-card-img">${m.emoji || catEmoji[m.category] || '🍴'}</div>
+      <div class="menu-card-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+          <div class="menu-card-name">${m.name}</div>
+          <span class="badge badge-category">${m.category}</span>
+        </div>
+        <div class="menu-card-desc">${m.description || 'Tidak ada deskripsi'}</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rp ${(m.price||0).toLocaleString('id-ID')}</div>
+          <div class="menu-actions">
+            <button class="btn-icon btn-icon-edit" onclick="openEditMenu('${m.id}')">✏️</button>
+            <button class="btn-icon btn-icon-delete" onclick="deleteMenu('${m.id}')">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.openAddMenu = function() {
+  window.editingMenuId = null;
+  document.getElementById('modal-menu-title').textContent = 'Tambah Menu Baru';
+  ['menu-name','menu-price','menu-emoji','menu-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('menu-category').value = 'Kopi';
+  openModal('modal-menu');
+  navigate('menu');
+};
+
+window.openEditMenu = function(id) {
+  const m = window.menus.find(x => x.id === id);
+  if (!m) return;
+  window.editingMenuId = id;
+  document.getElementById('modal-menu-title').textContent = 'Edit Menu';
+  document.getElementById('menu-name').value = m.name || '';
+  document.getElementById('menu-price').value = m.price || '';
+  document.getElementById('menu-category').value = m.category || 'Kopi';
+  document.getElementById('menu-emoji').value = m.emoji || '';
+  document.getElementById('menu-desc').value = m.description || '';
+  openModal('modal-menu');
+};
+
+window.saveMenu = async function() {
+  const name = document.getElementById('menu-name').value.trim();
+  const price = parseInt(document.getElementById('menu-price').value) || 0;
+  const category = document.getElementById('menu-category').value;
+  const emoji = document.getElementById('menu-emoji').value.trim();
+  const description = document.getElementById('menu-desc').value.trim();
+  if (!name || !price) { showToast('Nama dan harga wajib diisi!', 'error'); return; }
+
+  const data = { name, price, category, emoji, description, updatedAt: serverTimestamp() };
+  try {
+    if (window.editingMenuId) {
+      await updateDoc(doc(db, 'menus', window.editingMenuId), data);
+      showToast('Menu berhasil diperbarui!', 'success');
+    } else {
+      data.createdAt = serverTimestamp();
+      await addDoc(collection(db, 'menus'), data);
+      showToast('Menu baru berhasil ditambahkan!', 'success');
+    }
+    closeModal('modal-menu');
+    await loadAll();
+    renderMenu();
+  } catch(e) {
+    showToast('Gagal menyimpan: ' + e.message, 'error');
+  }
+};
+
+window.deleteMenu = async function(id) {
+  if (!confirm('Hapus menu ini?')) return;
+  try {
+    await deleteDoc(doc(db, 'menus', id));
+    showToast('Menu dihapus', 'success');
+    await loadAll();
+    renderMenu();
+  } catch(e) {
+    showToast('Gagal menghapus: ' + e.message, 'error');
+  }
+};
+
+// ─── ORDER FORM ───
+window.initOrderForm = function() {
+  window.orderItems = [{ menuId: '', qty: 1 }];
+  document.getElementById('order-customer').value = '';
+  document.getElementById('order-table').value = '';
+  document.getElementById('order-notes').value = '';
+  renderOrderForm();
+};
+
+window.addOrderItem = function() {
+  window.orderItems.push({ menuId: '', qty: 1 });
+  renderOrderForm();
+};
+
+function renderOrderForm() {
+  const el = document.getElementById('order-items-list');
+  el.innerHTML = window.orderItems.map((item, i) => `
+    <div class="order-item-row">
+      <select onchange="setOrderItem(${i}, 'menuId', this.value)">
+        <option value="">-- Pilih Menu --</option>
+        ${window.menus.map(m => `<option value="${m.id}" ${item.menuId === m.id ? 'selected' : ''}>${m.emoji || ''} ${m.name} — Rp ${m.price.toLocaleString('id-ID')}</option>`).join('')}
+      </select>
+      <input type="number" min="1" value="${item.qty}" onchange="setOrderItem(${i}, 'qty', this.value)" placeholder="Qty" />
+      <button class="btn-icon btn-icon-delete" onclick="removeOrderItem(${i})" ${window.orderItems.length === 1 ? 'disabled' : ''}>🗑️</button>
+    </div>
+  `).join('');
+  updateReceipt();
+}
+
+window.setOrderItem = function(i, key, val) {
+  window.orderItems[i][key] = key === 'qty' ? (parseInt(val) || 1) : val;
+  renderOrderForm();
+};
+
+window.removeOrderItem = function(i) {
+  window.orderItems.splice(i, 1);
+  renderOrderForm();
+};
+
+function updateReceipt() {
+  const preview = document.getElementById('receipt-preview');
+  let total = 0;
+  const rows = window.orderItems.map(item => {
+    const menu = window.menus.find(m => m.id === item.menuId);
+    if (!menu) return '';
+    const sub = menu.price * item.qty;
+    total += sub;
+    return `<div class="receipt-item"><span>${menu.emoji||''} ${menu.name} x${item.qty}</span><span>Rp ${sub.toLocaleString('id-ID')}</span></div>`;
+  }).filter(Boolean);
+  preview.innerHTML = rows.join('') || '<div style="color:rgba(245,234,214,0.3);font-size:13px;text-align:center;padding:10px">Tambahkan item...</div>';
+  document.getElementById('receipt-total').innerHTML = `<span>TOTAL</span><span>Rp ${total.toLocaleString('id-ID')}</span>`;
+}
+
+window.clearOrder = function() {
+  initOrderForm();
+};
+
+window.submitOrder = async function() {
+  const customer = document.getElementById('order-customer').value.trim() || 'Tamu';
+  const table = document.getElementById('order-table').value.trim() || '-';
+  const notes = document.getElementById('order-notes').value.trim();
+  const validItems = window.orderItems.filter(i => i.menuId && i.qty > 0);
+  if (!validItems.length) { showToast('Tambahkan setidaknya 1 item!', 'error'); return; }
+
+  const items = validItems.map(i => {
+    const m = window.menus.find(x => x.id === i.menuId);
+    return { menuId: i.menuId, name: m.name, price: m.price, qty: i.qty, subtotal: m.price * i.qty };
+  });
+  const total = items.reduce((a, b) => a + b.subtotal, 0);
+
+  try {
+    await addDoc(collection(db, 'orders'), {
+      customer, table, notes, items, total,
+      status: 'unpaid',
+      createdAt: serverTimestamp()
+    });
+    showToast('Transaksi berhasil disimpan! 🎉', 'success');
+    await loadAll();
+    navigate('unpaid');
+  } catch(e) {
+    showToast('Gagal menyimpan transaksi: ' + e.message, 'error');
+  }
+};
+
+// ─── ORDER TABLES ───
+window.renderOrders = function(type) {
+  const status = type === 'unpaid' ? 'unpaid' : 'paid';
+  const search = (document.getElementById('search-' + type)?.value || '').toLowerCase();
+  let filtered = window.orders.filter(o => o.status === status);
+  if (search) filtered = filtered.filter(o =>
+    (o.customer||'').toLowerCase().includes(search) ||
+    (o.table||'').toLowerCase().includes(search)
+  );
+
+  const countEl = document.getElementById(type + '-count');
+  if (countEl) countEl.textContent = filtered.length + ' transaksi';
+
+  const tbody = document.getElementById('table-' + type);
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">${type==='unpaid'?'⏳':'✅'}</div><p>Tidak ada transaksi ${type==='unpaid'?'pending':'lunas'}</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((o, i) => `
+    <tr onclick="openOrderDetail('${o.id}')">
+      <td><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--medium-roast)">#${String(i+1).padStart(3,'0')}</span></td>
+      <td><strong>${o.customer || 'Tamu'}</strong></td>
+      <td>Meja ${o.table || '-'}</td>
+      <td style="font-size:12px;color:rgba(245,234,214,0.5)">${(o.items||[]).map(x => x.name).join(', ').substring(0,40)}</td>
+      <td><span style="font-family:'DM Mono',monospace;color:var(--gold)">Rp ${(o.total||0).toLocaleString('id-ID')}</span></td>
+      <td style="font-size:12px;color:rgba(245,234,214,0.4)">${formatTime(o.createdAt)}</td>
+      <td onclick="event.stopPropagation()">
+        ${type === 'unpaid'
+          ? `<button class="btn btn-success" style="padding:6px 14px;font-size:12px" onclick="markPaid('${o.id}')">✅ Bayar</button>`
+          : `<button class="btn btn-ghost" style="padding:6px 14px;font-size:12px" onclick="openOrderDetail('${o.id}')">👁️ Lihat</button>`
+        }
+        <button class="btn btn-danger" style="padding:6px 10px;font-size:12px;margin-left:4px" onclick="deleteOrder('${o.id}')">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+};
+
+window.markPaid = async function(id) {
+  try {
+    await updateDoc(doc(db, 'orders', id), { status: 'paid', paidAt: serverTimestamp() });
+    showToast('Pembayaran berhasil dicatat! 💚', 'success');
+    await loadAll();
+    renderOrders('unpaid');
+  } catch(e) {
+    showToast('Gagal update: ' + e.message, 'error');
+  }
+};
+
+window.deleteOrder = async function(id) {
+  if (!confirm('Hapus transaksi ini?')) return;
+  try {
+    await deleteDoc(doc(db, 'orders', id));
+    showToast('Transaksi dihapus', 'success');
+    await loadAll();
+    const page = document.querySelector('.page.active').id.replace('page-', '');
+    if (['unpaid','paid'].includes(page)) renderOrders(page);
+    else renderDashboard();
+  } catch(e) {
+    showToast('Gagal menghapus: ' + e.message, 'error');
+  }
+};
+
+window.openOrderDetail = function(id) {
+  const o = window.orders.find(x => x.id === id);
+  if (!o) return;
+  const body = document.getElementById('order-detail-body');
+  const footer = document.getElementById('order-detail-footer');
+
+  body.innerHTML = `
+    <div class="receipt">
+      <div class="receipt-header">
+        <div class="receipt-title">☕ Numpang Ngopi CRB</div>
+        <div style="font-size:12px;color:rgba(245,234,214,0.4)">Cirebon</div>
+      </div>
+      <div class="receipt-item" style="font-size:13px"><span style="color:rgba(245,234,214,0.5)">Pelanggan</span><span>${o.customer||'Tamu'}</span></div>
+      <div class="receipt-item" style="font-size:13px"><span style="color:rgba(245,234,214,0.5)">Meja</span><span>${o.table||'-'}</span></div>
+      <div class="receipt-item" style="font-size:13px"><span style="color:rgba(245,234,214,0.5)">Waktu</span><span>${formatTime(o.createdAt)}</span></div>
+      <div class="receipt-item" style="font-size:13px"><span style="color:rgba(245,234,214,0.5)">Status</span><span class="badge ${o.status==='paid'?'badge-paid':'badge-unpaid'}">${o.status==='paid'?'✅ Lunas':'⏳ Belum Dibayar'}</span></div>
+      ${o.notes ? `<div class="receipt-item" style="font-size:13px"><span style="color:rgba(245,234,214,0.5)">Catatan</span><span>${o.notes}</span></div>` : ''}
+      <hr class="divider" />
+      ${(o.items||[]).map(item => `
+        <div class="receipt-item">
+          <span>${item.name} x${item.qty}</span>
+          <span>Rp ${(item.subtotal||0).toLocaleString('id-ID')}</span>
+        </div>
+      `).join('')}
+      <div class="receipt-item total"><span>TOTAL</span><span>Rp ${(o.total||0).toLocaleString('id-ID')}</span></div>
+    </div>
+  `;
+
+  footer.innerHTML = `
+    <button class="btn btn-ghost" onclick="closeModal('modal-order-detail')">Tutup</button>
+    ${o.status === 'unpaid' ? `<button class="btn btn-success" onclick="markPaid('${o.id}');closeModal('modal-order-detail')">✅ Tandai Lunas</button>` : ''}
+    <button class="btn btn-danger" onclick="deleteOrder('${o.id}');closeModal('modal-order-detail')">🗑️ Hapus</button>
+  `;
+
+  openModal('modal-order-detail');
+};
+
+window.openNewOrder = function() {
+  navigate('transaksi');
+};
+
+// ─── HELPERS ───
+function formatTime(ts) {
+  if (!ts) return '-';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+// ─── INIT ───
+loadAll();
+</script>
+
+</body>
+</html>
